@@ -5,7 +5,7 @@ Every phase ends with an approval gate from the project owner. Nothing is commit
 
 | Phase | Name | Lead | Exit criteria |
 |---|---|---|---|
-| 1 | Repository setup | Atlas | ✅ Repo cloned to `C:\Users\jesfl\projects\pathfinder-vision` |
+| 1 | Repository setup | Atlas | ✅ Repository cloned locally |
 | 2 | Research and architecture | Atlas | Sourced research, requirements, architecture, roadmap, and agent-team docs approved |
 | 3 | Technical spikes (compatibility gates) | Forge | All gates below pass, or the architecture is revised |
 | 4 | Scaffold and worker foundation | Forge | Build tooling, worker plus OpenCV init, message protocol, error catalog |
