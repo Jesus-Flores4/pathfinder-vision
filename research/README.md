@@ -19,6 +19,7 @@ Technical research for Pathfinder Vision (Phase 2). These notes back the decisio
 | [indexeddb.md](indexeddb.md) | Schema, transactions, deletion, quotas, eviction, persistence |
 | [capture-and-input.md](capture-and-input.md) | Camera (`getUserMedia`) errors, file input, image decoding and orientation |
 | [netlify.md](netlify.md) | Static deploy, `netlify.toml`, headers, SPA fallback, caching, previews |
+| [phase-3-compatibility-results.md](phase-3-compatibility-results.md) | Phase 3 test results (G1–G9) and the OpenCV.js version and loading recommendation |
 
 ## Access notes
 

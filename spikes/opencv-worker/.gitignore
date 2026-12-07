@@ -1,0 +1,7 @@
+node_modules/
+dist/
+# OpenCV.js binaries are downloaded by `npm run fetch-opencv` and verified against opencv-assets.json.
+public/vendor/opencv/**/opencv.js
+public/vendor/opencv/**/*.partial
+# Scratch space for unit tests (created and removed by the tests).
+test-tmp/

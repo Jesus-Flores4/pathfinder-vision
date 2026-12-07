@@ -7,7 +7,7 @@ Every phase ends with an approval gate from the project owner. Nothing is commit
 |---|---|---|---|
 | 1 | Repository setup | Atlas | ✅ Repository cloned locally |
 | 2 | Research and architecture | Atlas | Sourced research, requirements, architecture, roadmap, and agent-team docs approved |
-| 3 | Technical spikes (compatibility gates) | Forge | All gates below pass, or the architecture is revised |
+| 3 | Technical spikes (compatibility gates) | Forge | All gates below pass, or the architecture is revised. **Status (2026-12-07):** G1–G6 pass on Chrome/Edge desktop; G7 and G9 partial; G8 and mobile/Safari/Firefox not run. See [results](../research/phase-3-compatibility-results.md) |
 | 4 | Scaffold and worker foundation | Forge | Build tooling, worker plus OpenCV init, message protocol, error catalog |
 | 5 | Detection, correction, manual corners | Iris + Sable | Auto detect, corner editor, aspect-aware warp on the synthetic set |
 | 6 | Quality and enhancement | Iris | Explainable quality report, enhancement options, thresholds calibrated |
@@ -32,10 +32,28 @@ Every phase ends with an approval gate from the project owner. Nothing is commit
 
 Spike results go into the matching `research/*.md` file with dates.
 
+## Phase 4 requirements carried from the Phase 3 review (PR #1)
+
+The Phase 3 harness is reference code only. Phase 4 builds a fresh worker foundation and must meet these requirements, which came out of the PR #1 code review. IDs match the review findings.
+
+| ID | Requirement | Why |
+|---|---|---|
+| P4-1 (M3) | OpenCV init has a worker-side timeout, and reports runtime aborts as a typed init error. | In the harness, the thenable settle has no failure path: an abort during init leaves the worker waiting until the page-level timeout. |
+| P4-2 (M4) | The worker queues requests until init completes. A second `init` is a no-op that returns the existing state. Unknown message types get an error reply. | The harness rejects requests sent during init, re-runs `importScripts` on a second init, and never answers unknown types. |
+| P4-3 (M5) | Every `Mat`/`MatVector` is created inside the `try` whose `finally` frees it, or is registered with a scope helper that frees all of them. Add a test that forces an exception mid-pipeline and checks memory afterwards. | In the harness, Mats created before `try` leak if a later step throws. G5 never exercised the error path. |
+| P4-4 (M8) | Test the `ImageBitmap` transfer path with transparency, wide-gamut/colour-profiled images and EXIF orientation. Set `createImageBitmap` options (`imageOrientation`, `premultiplyAlpha`, `colorSpaceConversion`) explicitly. | G3's byte-exact result covers only opaque, sRGB, canvas-made images. |
+| P4-5 (H2) | Hard cancel (`terminate()`) and soft cancel both settle every affected pending request with a typed `Cancelled` error. | Fixed in the harness. Carry the tested behaviour into the production client. |
+| P4-6 (L1) | Close a transferred `ImageBitmap` on every path, including errors. | The harness closes it only on success. |
+| P4-7 (L2) | A `messageerror` fails pending requests, like `error`. | The harness only logs it. |
+| P4-8 (L8) | The worker loads only an allowlisted, versioned same-origin OpenCV URL. Production sets a CSP with `worker-src`/`script-src` limited to self. | The harness worker will `importScripts` any URL it is sent. |
+| P4-9 (M7) | The production build verifies the OpenCV.js SHA-256 before bundling (as the spike's `prebuild` now does). | Keeps the served file identical to the recorded one. |
+| P4-10 (L7) | Lint (ESLint) and type-check all code, including scripts and config. CI runs unit tests and fails on a nonzero exit. | The harness has `eslint-disable` comments with no ESLint installed, and unchecked `.mjs` scripts. |
+| P4-11 (L4) | Storage tests check that the records which should survive a delete are still intact, not only the counts. Cover `QuotaExceededError`, transaction abort rollback, blocked upgrade and private mode (FR-6). | G6 compared counts only and tested no error paths. |
+
 ## Decisions (project owner, 2026-12-07)
 
 1. Tooling: **Vite + TypeScript**.
-2. OpenCV version: **not chosen until Phase 3 compatibility testing is complete**. Start with a non-threaded build in a dedicated classic worker.
+2. OpenCV version: **provisionally OpenCV.js 4.13.0** (prebuilt, single-file, non-threaded, self-hosted, loaded with `importScripts` in a dedicated classic worker), based on Phase 3 results (2026-12-07). Final once G1, G3, G6 and G7 are repeated on Safari (macOS/iOS), Firefox and Android Chrome, and G8 runs on a Netlify preview. 5.1.0 stays the evaluated alternative.
 3. "Keep original photos": **off by default**.
 4. PWA/offline: **deferred until after the final exam**.
 5. Git workflow: **feature branches and pull requests**.

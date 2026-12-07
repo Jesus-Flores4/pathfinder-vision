@@ -1,0 +1,20 @@
+{
+  "note": "Prebuilt OpenCV.js from the official OpenCV documentation host. OpenCV does not publish a checksum for these files (no checksum asset on the GitHub release pages as of 2026-12-07), so hashes were recorded on first download (trust on first use) and are verified on every later download.",
+  "accessed": "2026-12-07",
+  "assets": [
+    {
+      "version": "4.13.0",
+      "url": "https://docs.opencv.org/4.13.0/opencv.js",
+      "path": "public/vendor/opencv/4.13.0/opencv.js",
+      "sha256": "63366510248adf3a7eddf3e793dd825404efb7df3749f4d6f8557c7fa4ca8aa0",
+      "bytes": 10964323
+    },
+    {
+      "version": "5.1.0",
+      "url": "https://docs.opencv.org/5.1.0/opencv.js",
+      "path": "public/vendor/opencv/5.1.0/opencv.js",
+      "sha256": "efa9e76529df8bf21fd8256be99ee11add2c4ca60a76d76585d58c9cb8ea1f64",
+      "bytes": 15855937
+    }
+  ]
+}

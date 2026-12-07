@@ -1,0 +1,90 @@
+[
+  {
+    "mode": "dev",
+    "channel": "chrome",
+    "browserVersion": "158.0.8127.108",
+    "version": "4.13.0",
+    "done": true,
+    "init": true,
+    "harnessErrors": 0,
+    "consoleErrors": 1,
+    "file": ".\\results\\dev-chrome-4.13.0.json"
+  },
+  {
+    "mode": "dev",
+    "channel": "chrome",
+    "browserVersion": "158.0.8127.108",
+    "version": "5.1.0",
+    "done": true,
+    "init": true,
+    "harnessErrors": 0,
+    "consoleErrors": 0,
+    "file": ".\\results\\dev-chrome-5.1.0.json"
+  },
+  {
+    "mode": "dev",
+    "channel": "msedge",
+    "browserVersion": "158.0.4370.61",
+    "version": "4.13.0",
+    "done": true,
+    "init": true,
+    "harnessErrors": 0,
+    "consoleErrors": 1,
+    "file": ".\\results\\dev-msedge-4.13.0.json"
+  },
+  {
+    "mode": "dev",
+    "channel": "msedge",
+    "browserVersion": "158.0.4370.61",
+    "version": "5.1.0",
+    "done": true,
+    "init": true,
+    "harnessErrors": 0,
+    "consoleErrors": 0,
+    "file": ".\\results\\dev-msedge-5.1.0.json"
+  },
+  {
+    "mode": "build",
+    "channel": "chrome",
+    "browserVersion": "158.0.8127.108",
+    "version": "4.13.0",
+    "done": true,
+    "init": true,
+    "harnessErrors": 0,
+    "consoleErrors": 1,
+    "file": ".\\results\\build-chrome-4.13.0.json"
+  },
+  {
+    "mode": "build",
+    "channel": "chrome",
+    "browserVersion": "158.0.8127.108",
+    "version": "5.1.0",
+    "done": true,
+    "init": true,
+    "harnessErrors": 0,
+    "consoleErrors": 0,
+    "file": ".\\results\\build-chrome-5.1.0.json"
+  },
+  {
+    "mode": "build",
+    "channel": "msedge",
+    "browserVersion": "158.0.4370.61",
+    "version": "4.13.0",
+    "done": true,
+    "init": true,
+    "harnessErrors": 0,
+    "consoleErrors": 1,
+    "file": ".\\results\\build-msedge-4.13.0.json"
+  },
+  {
+    "mode": "build",
+    "channel": "msedge",
+    "browserVersion": "158.0.4370.61",
+    "version": "5.1.0",
+    "done": true,
+    "init": true,
+    "harnessErrors": 0,
+    "consoleErrors": 0,
+    "file": ".\\results\\build-msedge-5.1.0.json"
+  }
+]
