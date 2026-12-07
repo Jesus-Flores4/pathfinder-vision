@@ -1,6 +1,6 @@
 // Runs the harness in the locally installed Chrome and Edge (playwright-core, no browser downloads),
 // against both the Vite dev server and the production build (vite preview), for each OpenCV.js version.
-// Writes results/<mode>-<browser>-<version>.json and results/summary.json.
+// Writes results/<mode>-<browser>-<version>.json and results/summary.json. Exits 1 if any run did not complete.
 import { spawn } from 'node:child_process';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -80,3 +80,8 @@ for (const m of MODES.filter((x) => want(x.mode))) {
   } finally { server.kill(); }
 }
 await writeFile(join(resultsDir, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
+// Exit nonzero if no run executed or any run did not finish, failed to initialize or hit a harness error.
+// Per-gate pass/fail is enforced afterwards by scripts/summarize.mjs (also nonzero on failure).
+const bad = summary.filter((s) => !s.done || !s.init || s.harnessErrors > 0);
+if (summary.length === 0) { console.error('No runs matched the filters.'); process.exit(1); }
+if (bad.length) { console.error(`${bad.length} run(s) did not complete cleanly:`, bad.map((s) => s.file).join(', ')); process.exit(1); }

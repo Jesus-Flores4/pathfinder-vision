@@ -3,7 +3,7 @@
   "channel": "msedge",
   "browserVersion": "158.0.4370.61",
   "version": "5.1.0",
-  "wallMs": 26385,
+  "wallMs": 43426,
   "network": [
     {
       "url": "/src/worker.ts?worker_file&type=classic",
@@ -48,16 +48,16 @@
   ],
   "consoleErrors": [],
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
-  "startedAt": "2026-12-07T06:12:12.935Z",
+  "startedAt": "2026-12-07T13:06:57.971Z",
   "tests": {
     "G1_init": {
       "type": "result",
-      "requestId": "mxcvi2vc-1",
+      "requestId": "mxdabgad-1",
       "ok": true,
       "result": {
         "shape": "thenable-object",
         "hadMatImmediately": false,
-        "ms": 765,
+        "ms": 741,
         "instantiateCalls": [
           "instantiate(ArrayBuffer)"
         ],
@@ -72,7 +72,7 @@
     },
     "G1_init_failure_path": {
       "type": "result",
-      "requestId": "mxcvi3h3-1",
+      "requestId": "mxdabgvv-1",
       "ok": false,
       "error": {
         "name": "NetworkError",
@@ -82,7 +82,7 @@
     },
     "G4_api": {
       "type": "result",
-      "requestId": "mxcvi3j2-2",
+      "requestId": "mxdabh81-2",
       "ok": true,
       "result": {
         "Mat": "function",
@@ -182,7 +182,7 @@
           "width": 769,
           "height": 485
         },
-        "ms": 68
+        "ms": 73
       },
       "passport-rotated": {
         "ok": true,
@@ -225,7 +225,7 @@
           "width": 749,
           "height": 528
         },
-        "ms": 63.7
+        "ms": 72.2
       },
       "letter-portrait": {
         "ok": true,
@@ -268,7 +268,7 @@
           "width": 611,
           "height": 792
         },
-        "ms": 73.2
+        "ms": 80.5
       },
       "perspective": {
         "ok": true,
@@ -311,7 +311,7 @@
           "width": 720,
           "height": 697
         },
-        "ms": 84.8
+        "ms": 82.6
       },
       "no-document": {
         "ok": true,
@@ -327,13 +327,13 @@
         "claheChecksum": null,
         "adaptiveChecksum": null,
         "quality": null,
-        "ms": 30.8
+        "ms": 38.5
       }
     },
     "G5_memory": {
       "normal": {
         "type": "result",
-        "requestId": "mxcvi41l-10",
+        "requestId": "mxdabht6-10",
         "ok": true,
         "result": {
           "samples": [
@@ -444,12 +444,12 @@
             }
           ],
           "failures": 0,
-          "ms": 14581.5
+          "ms": 29264
         }
       },
       "leakControl": {
         "type": "result",
-        "requestId": "mxcvifao-11",
+        "requestId": "mxdac4e4-11",
         "ok": true,
         "result": {
           "samples": [
@@ -485,14 +485,32 @@
             }
           ],
           "failures": 0,
-          "ms": 3459.2999999821186
+          "ms": 7821.800000011921
         }
       }
     },
+    "G1_stale_reply": {
+      "cancelReturned": true,
+      "aSettledAs": "Cancelled",
+      "aLateReplyArrived": true,
+      "aLateReplyWorkerOk": true,
+      "aLateReplyDropped": true,
+      "bDelivered": true,
+      "bOk": true,
+      "bFound": true,
+      "bDropped": false,
+      "droppedReplies": 1
+    },
+    "G1_hard_cancel": {
+      "pendingAtTerminate": 1,
+      "allSettled": true,
+      "settledAs": "Cancelled",
+      "settleMs": 0,
+      "pendingAfter": 0
+    },
     "G1_restart_after_terminate": {
       "ok": true,
-      "ms": 789,
-      "staleReplyDropped": true,
+      "ms": 1415,
       "error": null
     },
     "G6_indexeddb": {
@@ -627,6 +645,6 @@
     }
   },
   "errors": [],
-  "finishedAt": "2026-12-07T06:12:39.154Z",
+  "finishedAt": "2026-12-07T13:07:41.020Z",
   "done": true
 }

@@ -1,9 +1,19 @@
 # Phase 3: Compatibility test results
 
-**Executed:** 2026-12-07 · **Branch:** `test/opencv-worker-compatibility` · **Harness:** [`spikes/opencv-worker/`](../spikes/opencv-worker/README.md)
+**Executed:** 2026-12-07, re-run 2026-12-07 after the PR #1 review fixes · **Branch:** `test/opencv-worker-compatibility` · **Harness:** [`spikes/opencv-worker/`](../spikes/opencv-worker/README.md)
 **Raw data:** [`spikes/opencv-worker/results/`](../spikes/opencv-worker/results/) (one JSON file per run, plus `summary.md`)
 
 Every PASS below comes from a test that actually ran. Anything not run is marked **NOT RUN**.
+
+Automated pass/fail is computed by [`scripts/lib/gates.mjs`](../spikes/opencv-worker/scripts/lib/gates.mjs) from the raw results. A check with no recorded evidence fails, and `npm test` exits nonzero if any required check fails. Negative unit tests in `tests/unit/` confirm that each check fails when its evidence is missing or wrong.
+
+### Revision after the PR #1 code review (2026-12-07)
+
+The first version of this document overstated two G1 results:
+- **Stale reply:** the original test removed the request from the pending map itself and then waited, so it could not fail. It also never confirmed that the worker replied.
+- **Hard cancel:** the harness's `terminate()` cleared pending requests without settling them, so a caller would have waited forever. The original doc presented it as the hard-cancel pattern.
+
+Both are now fixed and re-tested (see G1). The gate checks were also tightened: G2 now needs recorded WebAssembly load evidence, and G5 now includes the allocation probe. The full matrix was re-run, and all numbers below come from the re-run.
 
 ## Test environment
 
@@ -37,15 +47,18 @@ The GitHub release pages list no checksum asset, so the hashes were recorded on 
   2. The worker calls `importScripts('/vendor/opencv/<v>/opencv.js')` and unwraps the global `cv`.
   3. Then it checks `cv.Mat`, reads `getBuildInformation()`, and replies.
   4. Negative test: initialize from a URL that doesn't exist.
-  5. Restart test: `terminate()`, then a new worker initializes again.
-  6. Stale test: a reply whose request ID was already cancelled must be ignored.
-- **Expected:** ready in every run. The bad URL produces a catchable error, not a hang. Restart works. The stale reply is dropped.
+  5. **Stale-reply test (soft cancel):** send request A, cancel it at once (`client.cancel`), then send request B. The worker handles both in order. A must settle immediately as `Cancelled`. A's real, completed reply must still arrive from the worker and be dropped (the client records every reply that has no pending request). B must be delivered and not dropped.
+  6. **Hard-cancel test:** start a long job (5,000 pipeline iterations), wait 300 ms, call `terminate()`. The pending request must settle as `Cancelled` within 2 s, leaving no pending entries.
+  7. Restart test: a new worker initializes after the terminate.
+- **Expected:** ready in every run. The bad URL produces a catchable error, not a hang. The stale reply is dropped and the newer request is delivered. Hard cancel settles every pending request. Restart works.
 - **Actual:**
   - Ready in **8/8** runs. Global `cv` shape: **thenable object** without `cv.Mat` at first. Once settled, `cv.Mat` existed.
   - Build information reports `Parallel framework: none` for both versions, so neither build is threaded.
-  - First init: 4.13.0 took 466–992 ms, 5.1.0 took 765–1616 ms. Restart: 4.13.0 took 456–536 ms, 5.1.0 took 676–789 ms.
+  - First init: 4.13.0 took 422–1244 ms, 5.1.0 took 741–1861 ms. Restart, measured right after terminating a busy worker: 4.13.0 took 912–1316 ms, 5.1.0 took 1277–1415 ms. The first round of runs, where restart followed an idle worker, measured 456–536 ms and 676–789 ms.
   - Bad URL: `importScripts` threw **`NetworkError`**, which was caught and returned as an error reply (8/8).
-  - Restart passed 8/8. Stale reply dropped 8/8.
+  - **Stale reply (8/8):** A settled as `Cancelled`. A's completed reply (`ok: true`) arrived and was dropped. B was delivered with a result and was not dropped. Exactly 1 reply was dropped per run.
+  - **Hard cancel (8/8):** 1 request was pending at `terminate()`. It settled as `Cancelled` in under 1 ms, with 0 pending entries left.
+  - Restart passed 8/8.
 - **Status:** **PASS** for Chrome 158 and Edge 158 on Windows, in both dev and production builds.
 - **Findings and limitations:**
   - **Vite dev-mode pitfall (found and fixed):** the first attempt failed with `SyntaxError: Unexpected token 'export'`. A top-level `import type` in the worker made Vite's dev server send module syntax to a classic worker. The fix: the worker file has **no top-level `import`/`export`**, and pulls in types with inline `import('./protocol').X`. The production build (`worker.format: 'iife'`) produced a single IIFE with no top-level `import`/`export` (checked).
@@ -59,6 +72,7 @@ The GitHub release pages list no checksum asset, so the hashes were recorded on 
 - **Procedure:**
   - Static: `scripts/inspect-opencv.mjs` finds the largest base64 `data:application/octet-stream` URI and checks the decoded magic bytes.
   - Runtime: the worker wraps `WebAssembly.instantiate`/`instantiateStreaming` to record which is called. Playwright records network responses.
+- **Automated pass criteria:** at least one WebAssembly instantiation recorded, every recorded call is `instantiate(ArrayBuffer)` (embedded bytes), and 0 `.wasm` network requests. A run with no recorded instantiation fails.
 - **Expected:** a consistent answer from the static and runtime evidence.
 - **Actual:**
   - Static: 4.13.0 embeds about **8.05 MB** of WASM (magic `00 61 73 6d`). 5.1.0 embeds about **11.7 MB**. No `"*.wasm"` filename appears in either file. `SharedArrayBuffer` appears 0 times, and pthread markers appear 0 times.
@@ -81,7 +95,7 @@ The GitHub release pages list no checksum asset, so the hashes were recorded on 
   - The returned buffer size was `width × height × 4` with a matching checksum.
   - `OffscreenCanvas` and `createImageBitmap` exist in the worker.
 - **Status:** **PASS**.
-- **Limitation:** the images tested are opaque sRGB canvas output. Uploads with colour profiles or EXIF orientation weren't tested. **NOT RUN** on Safari or Firefox.
+- **Limitation:** the byte-exact result holds only for what was tested: **fully opaque, sRGB images made with a canvas**, passed through `createImageBitmap` with default options. Images with transparency (premultiplied alpha can change pixel values), colour profiles or wide gamut (colour-space conversion), and EXIF orientation were **not tested**, and could change pixels on the bitmap path. The `ArrayBuffer` path copies raw bytes and is not affected. Tracked as Phase 4 requirement P4-4. **NOT RUN** on Safari or Firefox.
 
 ## G4: Pipeline API and 4.13.0 vs 5.1.0 comparison: **PASS**
 
@@ -96,7 +110,7 @@ The GitHub release pages list no checksum asset, so the hashes were recorded on 
 - **Actual:**
   - **No function missing** in either build. `meanStdDev` is available, which was an open question.
   - Max corner error **2.11 px**. Max aspect error **0.16%**. The no-document case was correctly rejected. Same results in all 8 runs.
-  - **4.13.0 vs 5.1.0:** corners **identical** (0.00 px difference) and warped sizes identical. Warped pixels are **not bit-identical**, but quality numbers agree closely (Laplacian variance 300.8 vs 300.1 on the ID case). Per-image processing time was similar (about 57–96 ms each).
+  - **4.13.0 vs 5.1.0:** corners **identical** (0.00 px difference) and warped sizes identical. Warped pixels are **not bit-identical**, but quality numbers agree closely (Laplacian variance 300.8 vs 300.1 on the ID case). Per-image processing time was 30–76 ms for 4.13.0 and 39–176 ms for 5.1.0.
 - **Status:** **PASS** for both versions.
 - **Limitations:**
   - The synthetic cases are clean, high-contrast cards. Real photos (clutter, low contrast, shadows, a document touching the frame edge) will be harder. Parameter tuning belongs to Phase 5, still with synthetic or non-sensitive images.
@@ -109,8 +123,9 @@ The GitHub release pages list no checksum asset, so the hashes were recorded on 
   2. **Allocation-address probe:** after every 10 jobs, allocate a 1×1 `cv.Mat`, record `mat.data.byteOffset`, and free it. With no leak, freed memory is reused and the address stays the same.
   3. **Positive control:** a second run of 50 jobs deliberately leaks one full-size Mat (`src.clone()`, about 4.9 MB) per job. This shows whether the method can detect a leak at all.
   4. Workload: **200** full pipeline jobs (detect, warp, CLAHE, threshold, quality) on a 1280×960 synthetic image, with every Mat/MatVector freed in `finally`.
+- **Automated pass criteria:** 0 failures; heap size identical from job 10 to job 200; **probe address change of exactly 0** from job 10 to job 200; and the leak control's heap grows. A missing probe or heap sample fails the gate.
 - **Expected:** heap size and probe address flat across the 200 jobs, with 0 failures, and the control shows growth.
-- **Actual (8/8 runs):** heap **128 MiB → 128 MiB**, probe address **unchanged** (Δ 0 bytes; for example 7,087,808 for 4.13.0), **0 failures**. 200 jobs took about 11.5–12.4 s (4.13.0) and 13.8–14.6 s (5.1.0). The leak control grew the heap **128 → 256 MiB** within 30 jobs.
+- **Actual (8/8 runs):** heap **128 MiB → 128 MiB**, probe address **unchanged** (Δ 0 bytes: 7,087,808 for 4.13.0 and 12,369,344 for 5.1.0 at every sample), **0 failures**. 200 jobs took 24.9–27.1 s (4.13.0) and 29.3–30.6 s (5.1.0) in the re-run, against 11.5–12.4 s and 13.8–14.6 s in the first round. The cause of the slower re-run wasn't investigated. 4.13.0 was faster in both rounds. The leak control grew the heap **128 → 256 MiB** within 30 jobs.
 - **Status:** **PASS**.
 - **Limitations:**
   - The WASM heap only grows, and in coarse steps, so the heap-size signal can't see leaks smaller than the free headroom. In the leak control the probe address did *not* rise steadily, so the probe is supporting evidence only.
@@ -173,7 +188,7 @@ Search results mention ICAO work toward a 9th edition of Doc 9303 Part 5 (an Oct
 
 | Gate | Result | Scope actually tested |
 |---|---|---|
-| G1 | PASS | Chrome 158 and Edge 158 (Windows), dev and build |
+| G1 | PASS | Chrome 158 and Edge 158 (Windows), dev and build: load, bad URL, stale reply, hard cancel, restart |
 | G2 | PASS | Both builds, static and runtime |
 | G3 | PASS | Chrome and Edge |
 | G4 | PASS | Chrome and Edge, both versions |
@@ -190,8 +205,8 @@ Search results mention ICAO work toward a 9th edition of Doc 9303 Part 5 (an Oct
 | Factor | 4.13.0 | 5.1.0 |
 |---|---|---|
 | Download (single file) | 10.5 MiB | 15.1 MiB (+45%) |
-| First init (desktop) | 466–992 ms | 765–1616 ms |
-| 200-job memory run | 11.5–12.4 s | 13.8–14.6 s |
+| First init (desktop) | 422–1244 ms | 741–1861 ms |
+| 200-job memory run (re-run; first round) | 24.9–27.1 s; 11.5–12.4 s | 29.3–30.6 s; 13.8–14.6 s |
 | API coverage for our pipeline | Complete | Complete |
 | Pipeline results | Same corners and sizes | Same corners and sizes |
 | Maturity | Current docs target (`4.x` → 4.13.0) | New major release, published 2026-11-06 |
@@ -204,7 +219,7 @@ For this pipeline, 5.1.0 gave no functional benefit and cost more to download, i
 3. `importScripts(absoluteUrl)` inside `try`. `NetworkError` maps to a user-facing "processing unavailable, retry" message.
 4. Unwrap the thenable `cv` with the wrapped-settle pattern. Don't overwrite `onRuntimeInitialized`. Use a timeout.
 5. Input as `ImageBitmap` (transferred), drawn via `OffscreenCanvas` 2D, then `cv.matFromImageData`. Keep the `ArrayBuffer` path as a tested fallback.
-6. Every Mat freed in `finally`. Request IDs with fail-fast on worker `error`. `terminate()` and re-init for a hard cancel (about 0.5 s on desktop).
+6. Every Mat freed in `finally`. Request IDs with fail-fast on worker `error`. Soft cancel settles the request as `Cancelled` and drops the worker's late reply. Hard cancel calls `terminate()`, settles every pending request as `Cancelled`, then re-initializes (0.9–1.4 s on desktop after a busy worker). Both tested 8/8.
 7. **No COOP/COEP**, and no `.wasm` MIME configuration needed.
 
 ## Unresolved compatibility issues

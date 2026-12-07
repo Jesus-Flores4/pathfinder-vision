@@ -3,7 +3,7 @@
   "channel": "chrome",
   "browserVersion": "158.0.8127.108",
   "version": "4.13.0",
-  "wallMs": 22448,
+  "wallMs": 40880,
   "network": [
     {
       "url": "/src/worker.ts?worker_file&type=classic",
@@ -50,16 +50,16 @@
     "Failed to load resource: the server responded with a status of 404 (Not Found)"
   ],
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
-  "startedAt": "2026-12-07T06:11:00.067Z",
+  "startedAt": "2026-12-07T13:04:53.423Z",
   "tests": {
     "G1_init": {
       "type": "result",
-      "requestId": "mxcvgin8-1",
+      "requestId": "mxda8s6o-1",
       "ok": true,
       "result": {
         "shape": "thenable-object",
         "hadMatImmediately": false,
-        "ms": 479,
+        "ms": 422,
         "instantiateCalls": [
           "instantiate(ArrayBuffer)"
         ],
@@ -74,7 +74,7 @@
     },
     "G1_init_failure_path": {
       "type": "result",
-      "requestId": "mxcvgj1d-1",
+      "requestId": "mxda8sjo-1",
       "ok": false,
       "error": {
         "name": "NetworkError",
@@ -84,7 +84,7 @@
     },
     "G4_api": {
       "type": "result",
-      "requestId": "mxcvgj1r-2",
+      "requestId": "mxda8sk0-2",
       "ok": true,
       "result": {
         "Mat": "function",
@@ -184,7 +184,7 @@
           "width": 769,
           "height": 485
         },
-        "ms": 80.5
+        "ms": 56.2
       },
       "passport-rotated": {
         "ok": true,
@@ -227,7 +227,7 @@
           "width": 749,
           "height": 528
         },
-        "ms": 71.8
+        "ms": 63.1
       },
       "letter-portrait": {
         "ok": true,
@@ -270,7 +270,7 @@
           "width": 611,
           "height": 792
         },
-        "ms": 74
+        "ms": 67.9
       },
       "perspective": {
         "ok": true,
@@ -313,7 +313,7 @@
           "width": 720,
           "height": 697
         },
-        "ms": 69.2
+        "ms": 67.9
       },
       "no-document": {
         "ok": true,
@@ -329,13 +329,13 @@
         "claheChecksum": null,
         "adaptiveChecksum": null,
         "quality": null,
-        "ms": 38
+        "ms": 29.7
       }
     },
     "G5_memory": {
       "normal": {
         "type": "result",
-        "requestId": "mxcvgjm4-10",
+        "requestId": "mxda8t1n-10",
         "ok": true,
         "result": {
           "samples": [
@@ -446,12 +446,12 @@
             }
           ],
           "failures": 0,
-          "ms": 11715.40000000596
+          "ms": 27058.100000023842
         }
       },
       "leakControl": {
         "type": "result",
-        "requestId": "mxcvgsnl-11",
+        "requestId": "mxda9dxd-11",
         "ok": true,
         "result": {
           "samples": [
@@ -487,14 +487,32 @@
             }
           ],
           "failures": 0,
-          "ms": 2918.5999999940395
+          "ms": 9131.599999964237
         }
       }
     },
+    "G1_stale_reply": {
+      "cancelReturned": true,
+      "aSettledAs": "Cancelled",
+      "aLateReplyArrived": true,
+      "aLateReplyWorkerOk": true,
+      "aLateReplyDropped": true,
+      "bDelivered": true,
+      "bOk": true,
+      "bFound": true,
+      "bDropped": false,
+      "droppedReplies": 1
+    },
+    "G1_hard_cancel": {
+      "pendingAtTerminate": 1,
+      "allSettled": true,
+      "settledAs": "Cancelled",
+      "settleMs": 0,
+      "pendingAfter": 0
+    },
     "G1_restart_after_terminate": {
       "ok": true,
-      "ms": 536,
-      "staleReplyDropped": true,
+      "ms": 1316,
       "error": null
     },
     "G6_indexeddb": {
@@ -629,6 +647,6 @@
     }
   },
   "errors": [],
-  "finishedAt": "2026-12-07T06:11:22.269Z",
+  "finishedAt": "2026-12-07T13:05:34.160Z",
   "done": true
 }

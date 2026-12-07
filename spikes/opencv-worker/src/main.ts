@@ -15,26 +15,32 @@ const results: any = { version, userAgent: navigator.userAgent, startedAt: new D
 
 class Client {
   worker: Worker; pending = new Map<string, { resolve: (v: Res) => void; timer: number }>(); workerErrors: string[] = [];
+  // Replies whose request id is no longer pending (cancelled, timed out, or unknown). Recorded, never delivered.
+  droppedReplies: { requestId: string; ok: boolean }[] = [];
   seq = 0;
   constructor() {
     // Classic dedicated worker (no { type: 'module' }).
     this.worker = new Worker(new URL('./worker.ts', import.meta.url));
     this.worker.onmessage = (e: MessageEvent<Res>) => {
       const p = this.pending.get(e.data.requestId);
-      if (!p) return; // unknown or stale request id: dropped
+      if (!p) { this.droppedReplies.push({ requestId: e.data.requestId, ok: e.data.ok }); return; } // stale: dropped
       clearTimeout(p.timer); this.pending.delete(e.data.requestId); p.resolve(e.data);
     };
     this.worker.onerror = (e) => {
       this.workerErrors.push(`error: ${e.message}`);
       // Fail fast: a worker-level error means pending requests will never be answered.
-      for (const [id, p] of this.pending) { clearTimeout(p.timer); p.resolve({ type: 'result', requestId: id, ok: false, error: { name: 'WorkerError', message: e.message } }); }
-      this.pending.clear();
+      this.settleAll('WorkerError', e.message);
     };
     this.worker.onmessageerror = () => { this.workerErrors.push('messageerror'); };
   }
-  send(msg: Omit<Req, 'requestId'>, transfer: Transferable[] = [], timeoutMs = 60000): Promise<Res> {
+  // Settle every pending request with an error so no caller waits forever.
+  private settleAll(name: string, message: string) {
+    for (const [id, p] of this.pending) { clearTimeout(p.timer); p.resolve({ type: 'result', requestId: id, ok: false, error: { name, message } }); }
+    this.pending.clear();
+  }
+  sendWithId(msg: Omit<Req, 'requestId'>, transfer: Transferable[] = [], timeoutMs = 60000): { requestId: string; promise: Promise<Res> } {
     const requestId = `${Date.now().toString(36)}-${++this.seq}`;
-    return new Promise((resolve) => {
+    const promise = new Promise<Res>((resolve) => {
       const timer = window.setTimeout(() => {
         this.pending.delete(requestId);
         resolve({ type: 'result', requestId, ok: false, error: { name: 'Timeout', message: `no reply in ${timeoutMs} ms` } });
@@ -42,8 +48,21 @@ class Client {
       this.pending.set(requestId, { resolve, timer });
       this.worker.postMessage({ ...msg, requestId } as Req, transfer);
     });
+    return { requestId, promise };
   }
-  terminate() { this.worker.terminate(); for (const [, p] of this.pending) clearTimeout(p.timer); this.pending.clear(); }
+  send(msg: Omit<Req, 'requestId'>, transfer: Transferable[] = [], timeoutMs = 60000): Promise<Res> {
+    return this.sendWithId(msg, transfer, timeoutMs).promise;
+  }
+  // Soft cancel: settle the request now with 'Cancelled'; the worker keeps running and its late reply is dropped.
+  cancel(requestId: string): boolean {
+    const p = this.pending.get(requestId);
+    if (!p) return false;
+    clearTimeout(p.timer); this.pending.delete(requestId);
+    p.resolve({ type: 'result', requestId, ok: false, error: { name: 'Cancelled', message: 'cancelled by caller' } });
+    return true;
+  }
+  // Hard cancel: kill the worker and settle every pending request with 'Cancelled'.
+  terminate() { this.worker.terminate(); this.settleAll('Cancelled', 'worker terminated'); }
 }
 
 const API = ['Mat', 'MatVector', 'matFromImageData', 'matFromArray', 'cvtColor', 'GaussianBlur', 'Canny', 'findContours',
@@ -138,24 +157,53 @@ async function run() {
     return { normal, leakControl };
   });
 
-  await step('G1_restart_after_terminate', async () => {
+  // H1: genuine stale-reply test. A is cancelled right after it is sent, B is sent after it.
+  // The worker processes both in order, so A's real (completed) reply must arrive and be dropped, and B must be delivered.
+  await step('G1_stale_reply', async () => {
+    const img = render(CASES[0]);
+    const mk = () => img.data.slice().buffer;
+    const bufA = mk(); const bufB = mk();
+    const a = client.sendWithId({ type: 'process', mode: 'buffer', buffer: bufA, width: img.width, height: img.height } as Omit<Req, 'requestId'>, [bufA], 30000);
+    const cancelled = client.cancel(a.requestId);
+    const ra = await a.promise;
+    const b = client.sendWithId({ type: 'process', mode: 'buffer', buffer: bufB, width: img.width, height: img.height } as Omit<Req, 'requestId'>, [bufB], 30000);
+    const rb = await b.promise;
+    // A's reply normally arrives before B's; allow up to 5 s in case it does not.
+    const t0 = performance.now();
+    let lateA = client.droppedReplies.find((d) => d.requestId === a.requestId);
+    while (!lateA && performance.now() - t0 < 5000) { await new Promise((r) => setTimeout(r, 50)); lateA = client.droppedReplies.find((d) => d.requestId === a.requestId); }
+    return {
+      cancelReturned: cancelled,
+      aSettledAs: ra.ok ? 'result' : ra.error.name,
+      aLateReplyArrived: !!lateA, aLateReplyWorkerOk: lateA?.ok ?? null, aLateReplyDropped: !!lateA,
+      bDelivered: rb.requestId === b.requestId, bOk: rb.ok, bFound: rb.ok ? (rb.result as ProcessResult).found : null,
+      bDropped: client.droppedReplies.some((d) => d.requestId === b.requestId),
+      droppedReplies: client.droppedReplies.length,
+    };
+  });
+
+  // H2: hard cancel. A long job is in flight when terminate() is called; its promise must settle with 'Cancelled'.
+  await step('G1_hard_cancel', async () => {
+    const img = render(CASES[0]); const buf = img.data.slice().buffer;
+    const long = client.sendWithId({ type: 'mem', iterations: 5000, sampleEvery: 1000, leak: false, width: img.width, height: img.height, buffer: buf } as Omit<Req, 'requestId'>, [buf], 600000);
+    await new Promise((r) => setTimeout(r, 300)); // let the worker start the job
+    const pendingAtTerminate = client.pending.size;
+    const t0 = performance.now();
     client.terminate();
+    const r = await Promise.race([long.promise, new Promise<null>((res) => setTimeout(() => res(null), 2000))]);
+    return {
+      pendingAtTerminate, allSettled: r !== null, settledAs: r === null ? 'not settled within 2 s' : r.ok ? 'result' : r.error.name,
+      settleMs: Math.round(performance.now() - t0), pendingAfter: client.pending.size,
+    };
+  });
+
+  await step('G1_restart_after_terminate', async () => {
     const t0 = performance.now();
     const fresh = new Client();
     const r = await fresh.send({ type: 'init', url: opencvUrl(version) } as Omit<Req, 'requestId'>, [], 90000);
     const ms = performance.now() - t0;
-    const lateReplyDropped = await (async () => {
-      // Stale-result handling: a reply whose request id is no longer pending is ignored by the client.
-      fresh.pending.clear();
-      const img = render(CASES[0]); const buf = img.data.slice().buffer;
-      const p = fresh.send({ type: 'process', mode: 'buffer', buffer: buf, width: img.width, height: img.height } as Omit<Req, 'requestId'>, [buf], 30000);
-      const id = [...fresh.pending.keys()][0]; const entry = fresh.pending.get(id)!;
-      fresh.pending.delete(id); clearTimeout(entry.timer); // mark as cancelled/stale before the worker answers
-      const raced = await Promise.race([p.then(() => 'delivered'), new Promise((r2) => setTimeout(() => r2('dropped'), 5000))]);
-      return raced === 'dropped';
-    })();
     fresh.terminate();
-    return { ok: r.ok, ms: Math.round(ms), staleReplyDropped: lateReplyDropped, error: r.ok ? null : r.error };
+    return { ok: r.ok, ms: Math.round(ms), error: r.ok ? null : r.error };
   });
 
   await step('G6_indexeddb', async () => g6());
