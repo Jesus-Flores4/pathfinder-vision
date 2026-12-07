@@ -7,7 +7,7 @@ Every phase ends with an approval gate from the project owner. Nothing is commit
 |---|---|---|---|
 | 1 | Repository setup | Atlas | ✅ Repository cloned locally |
 | 2 | Research and architecture | Atlas | Sourced research, requirements, architecture, roadmap, and agent-team docs approved |
-| 3 | Technical spikes (compatibility gates) | Forge | All gates below pass, or the architecture is revised |
+| 3 | Technical spikes (compatibility gates) | Forge | All gates below pass, or the architecture is revised. **Status (2026-12-07):** G1–G6 pass on Chrome/Edge desktop; G7 and G9 partial; G8 and mobile/Safari/Firefox not run. See [results](../research/phase-3-compatibility-results.md) |
 | 4 | Scaffold and worker foundation | Forge | Build tooling, worker plus OpenCV init, message protocol, error catalog |
 | 5 | Detection, correction, manual corners | Iris + Sable | Auto detect, corner editor, aspect-aware warp on the synthetic set |
 | 6 | Quality and enhancement | Iris | Explainable quality report, enhancement options, thresholds calibrated |
@@ -35,7 +35,7 @@ Spike results go into the matching `research/*.md` file with dates.
 ## Decisions (project owner, 2026-12-07)
 
 1. Tooling: **Vite + TypeScript**.
-2. OpenCV version: **not chosen until Phase 3 compatibility testing is complete**. Start with a non-threaded build in a dedicated classic worker.
+2. OpenCV version: **provisionally OpenCV.js 4.13.0** (prebuilt, single-file, non-threaded, self-hosted, loaded with `importScripts` in a dedicated classic worker), based on Phase 3 results (2026-12-07). Final once G1, G3, G6 and G7 are repeated on Safari (macOS/iOS), Firefox and Android Chrome, and G8 runs on a Netlify preview. 5.1.0 stays the evaluated alternative.
 3. "Keep original photos": **off by default**.
 4. PWA/offline: **deferred until after the final exam**.
 5. Git workflow: **feature branches and pull requests**.

@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# OpenCV.js binaries are downloaded by `npm run fetch-opencv` and verified against opencv-assets.json.
+public/vendor/opencv/**/opencv.js

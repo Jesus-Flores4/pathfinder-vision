@@ -1,0 +1,24 @@
+{
+  "name": "pathfinder-vision-spike-opencv-worker",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Phase 3 throwaway compatibility spike: OpenCV.js in a classic dedicated Web Worker. Not production code.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "fetch-opencv": "node scripts/fetch-opencv.mjs",
+    "inspect-opencv": "node scripts/inspect-opencv.mjs",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
+    "dev": "vite --port 5173 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "node tests/run.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}

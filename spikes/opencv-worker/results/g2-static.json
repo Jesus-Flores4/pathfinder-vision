@@ -1,0 +1,44 @@
+{
+  "4.13.0": {
+    "bytes": 10964323,
+    "embeddedWasm": {
+      "base64Chars": 10738504,
+      "approxBytes": 8053878,
+      "magic": "00 61 73 6d",
+      "isWasm": true
+    },
+    "wasmFileNameRefs": [],
+    "hints": {
+      "instantiateStreaming": 2,
+      "SharedArrayBuffer": 0,
+      "pthreadOrWorkerPool": 0,
+      "ENVIRONMENT_IS_WORKER": 11,
+      "importScripts": 2,
+      "umdWorkerBranch": "typeof importScripts === 'function') {",
+      "onRuntimeInitialized": 9
+    },
+    "headSample": "(function (root, factory) {\n  if (typeof define === 'function' && define.amd) {\n    // AMD. Register as an anonymous module.\n    define(function () {\n      return (root.cv = factory());\n    });\n  } else if (typeof module === 'object' && module.exports) {\n    // Node. Does not work with strict Common",
+    "tailSample": "n(){if(_opencv_onRuntimeInitialized_backup){_opencv_onRuntimeInitialized_backup()}if(typeof cv!==\"undefined\"&&cv.Mat&&typeof cv.Mat.prototype.mat_clone===\"function\"){cv.Mat.prototype.clone=cv.Mat.prototype.mat_clone}};\n\n\n  return cv\n}\n);\n})();\nif (typeof exports === 'object' && typeof module === 'object')\n      module.exports = cv;\n    else if (typeof define === 'function' && define['amd'])\n      define([], function() { return cv; });\n    else if (typeof exports === 'object')\n      exports[\"cv\"] = cv;\n    \n  if (typeof Module === 'undefined')\n    Module = {};\n  return cv(Module);\n}));\n        "
+  },
+  "5.1.0": {
+    "bytes": 15855937,
+    "embeddedWasm": {
+      "base64Chars": 15630588,
+      "approxBytes": 11722941,
+      "magic": "00 61 73 6d",
+      "isWasm": true
+    },
+    "wasmFileNameRefs": [],
+    "hints": {
+      "instantiateStreaming": 2,
+      "SharedArrayBuffer": 0,
+      "pthreadOrWorkerPool": 0,
+      "ENVIRONMENT_IS_WORKER": 11,
+      "importScripts": 2,
+      "umdWorkerBranch": "typeof importScripts === 'function') {",
+      "onRuntimeInitialized": 9
+    },
+    "headSample": "(function (root, factory) {\n  if (typeof define === 'function' && define.amd) {\n    // AMD. Register as an anonymous module.\n    define(function () {\n      return (root.cv = factory());\n    });\n  } else if (typeof module === 'object' && module.exports) {\n    // Node. Does not work with strict Common",
+    "tailSample": "eInitialized_backup=Module[\"onRuntimeInitialized\"];Module[\"onRuntimeInitialized\"]=function(){if(_opencv_onRuntimeInitialized_backup){_opencv_onRuntimeInitialized_backup()}_opencv_useDeepClone()};_opencv_useDeepClone();\n\n\n  return cv\n}\n);\n})();\nif (typeof exports === 'object' && typeof module === 'object')\n      module.exports = cv;\n    else if (typeof define === 'function' && define['amd'])\n      define([], function() { return cv; });\n    else if (typeof exports === 'object')\n      exports[\"cv\"] = cv;\n    \n  if (typeof Module === 'undefined')\n    Module = {};\n  return cv(Module);\n}));\n        "
+  }
+}

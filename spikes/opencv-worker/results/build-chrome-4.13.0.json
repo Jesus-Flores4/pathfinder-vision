@@ -1,0 +1,634 @@
+{
+  "mode": "build",
+  "channel": "chrome",
+  "browserVersion": "158.0.8127.108",
+  "version": "4.13.0",
+  "wallMs": 22344,
+  "network": [
+    {
+      "url": "/assets/worker-CWTc3SyR.js",
+      "status": 200,
+      "contentType": "text/javascript"
+    },
+    {
+      "url": "/vendor/opencv/4.13.0/opencv.js",
+      "status": 200,
+      "contentType": "text/javascript"
+    },
+    {
+      "url": "/assets/worker-CWTc3SyR.js",
+      "status": 200,
+      "contentType": "text/javascript"
+    },
+    {
+      "url": "/vendor/opencv/does-not-exist/opencv.js",
+      "status": 404,
+      "contentType": null
+    },
+    {
+      "url": "/assets/worker-CWTc3SyR.js",
+      "status": 200,
+      "contentType": "text/javascript"
+    },
+    {
+      "url": "/vendor/opencv/4.13.0/opencv.js",
+      "status": 200,
+      "contentType": "text/javascript"
+    },
+    {
+      "url": "/assets/worker-CWTc3SyR.js",
+      "status": 200,
+      "contentType": "text/javascript"
+    },
+    {
+      "url": "/vendor/opencv/4.13.0/opencv.js",
+      "status": 200,
+      "contentType": "text/javascript"
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "startedAt": "2026-12-07T06:12:40.570Z",
+  "tests": {
+    "G1_init": {
+      "type": "result",
+      "requestId": "mxcvio6z-1",
+      "ok": true,
+      "result": {
+        "shape": "thenable-object",
+        "hadMatImmediately": false,
+        "ms": 933,
+        "instantiateCalls": [
+          "instantiate(ArrayBuffer)"
+        ],
+        "version": "4.13.0",
+        "parallelFramework": "none",
+        "heapBytes": 134217728,
+        "crossOriginIsolated": false,
+        "offscreenCanvas": true,
+        "workerCreateImageBitmap": true
+      },
+      "workerErrors": []
+    },
+    "G1_init_failure_path": {
+      "type": "result",
+      "requestId": "mxcvioxp-1",
+      "ok": false,
+      "error": {
+        "name": "NetworkError",
+        "message": "Failed to execute 'importScripts' on 'WorkerGlobalScope': The script at 'http://localhost:4173/vendor/opencv/does-not-exist/opencv.js' failed to load."
+      },
+      "workerErrors": []
+    },
+    "G4_api": {
+      "type": "result",
+      "requestId": "mxcvioxy-2",
+      "ok": true,
+      "result": {
+        "Mat": "function",
+        "MatVector": "function",
+        "matFromImageData": "function",
+        "matFromArray": "function",
+        "cvtColor": "function",
+        "GaussianBlur": "function",
+        "Canny": "function",
+        "findContours": "function",
+        "contourArea": "function",
+        "arcLength": "function",
+        "approxPolyDP": "function",
+        "isContourConvex": "function",
+        "getPerspectiveTransform": "function",
+        "warpPerspective": "function",
+        "CLAHE": "function",
+        "equalizeHist": "function",
+        "adaptiveThreshold": "function",
+        "Laplacian": "function",
+        "meanStdDev": "function",
+        "minAreaRect": "function",
+        "Size": "function",
+        "getBuildInformation": "function",
+        "COLOR_RGBA2GRAY": "number",
+        "RETR_EXTERNAL": "number",
+        "CHAIN_APPROX_SIMPLE": "number",
+        "CV_32FC2": "number",
+        "CV_64F": "number",
+        "ADAPTIVE_THRESH_GAUSSIAN_C": "number",
+        "THRESH_BINARY": "number"
+      }
+    },
+    "G3_transfer": {
+      "bitmap": {
+        "ok": true,
+        "senderDetached": true,
+        "pixelSource": "offscreen-canvas-2d",
+        "inputChecksumMatches": true,
+        "workerChecksum": 84989176,
+        "mainChecksum": 84989176,
+        "returnBytes": 1491860,
+        "returnExpectedBytes": 1491860,
+        "returnChecksumMatches": true
+      },
+      "buffer": {
+        "ok": true,
+        "senderDetached": true,
+        "pixelSource": "array-buffer",
+        "inputChecksumMatches": true,
+        "workerChecksum": 84989176,
+        "mainChecksum": 84989176,
+        "returnBytes": 1491860,
+        "returnExpectedBytes": 1491860,
+        "returnChecksumMatches": true
+      }
+    },
+    "G4_pipeline": {
+      "id-card-rotated": {
+        "ok": true,
+        "expectFound": true,
+        "found": true,
+        "corners": [
+          {
+            "x": 287,
+            "y": 192
+          },
+          {
+            "x": 1050,
+            "y": 285
+          },
+          {
+            "x": 992,
+            "y": 767
+          },
+          {
+            "x": 229,
+            "y": 674
+          }
+        ],
+        "maxCornerErrorPx": 2.11,
+        "trueAspect": 1.585772508336421,
+        "measuredAspect": 1.5856,
+        "aspectErrorPct": 0.01,
+        "warpedSize": [
+          769,
+          485
+        ],
+        "warpedChecksum": 1566117357,
+        "claheChecksum": 2320438490,
+        "adaptiveChecksum": 2630538988,
+        "quality": {
+          "laplacianVariance": 300.82934338898394,
+          "meanGray": 221.17143431689303,
+          "stdGray": 37.64136037938498,
+          "glareFraction": 0,
+          "width": 769,
+          "height": 485
+        },
+        "ms": 62.8
+      },
+      "passport-rotated": {
+        "ok": true,
+        "expectFound": true,
+        "found": true,
+        "corners": [
+          {
+            "x": 224,
+            "y": 239
+          },
+          {
+            "x": 970,
+            "y": 174
+          },
+          {
+            "x": 1015,
+            "y": 700
+          },
+          {
+            "x": 269,
+            "y": 765
+          }
+        ],
+        "maxCornerErrorPx": 1.61,
+        "trueAspect": 1.4204545454545454,
+        "measuredAspect": 1.4186,
+        "aspectErrorPct": 0.13,
+        "warpedSize": [
+          749,
+          528
+        ],
+        "warpedChecksum": 3171382366,
+        "claheChecksum": 1329822074,
+        "adaptiveChecksum": 2229141131,
+        "quality": {
+          "laplacianVariance": 325.8204812094954,
+          "meanGray": 221.12468897924506,
+          "stdGray": 37.74593963071758,
+          "glareFraction": 0,
+          "width": 749,
+          "height": 528
+        },
+        "ms": 62.2
+      },
+      "letter-portrait": {
+        "ok": true,
+        "expectFound": true,
+        "found": true,
+        "corners": [
+          {
+            "x": 355,
+            "y": 68
+          },
+          {
+            "x": 965,
+            "y": 100
+          },
+          {
+            "x": 924,
+            "y": 891
+          },
+          {
+            "x": 314,
+            "y": 859
+          }
+        ],
+        "maxCornerErrorPx": 1.42,
+        "trueAspect": 0.7727272727272727,
+        "measuredAspect": 0.7715,
+        "aspectErrorPct": 0.16,
+        "warpedSize": [
+          611,
+          792
+        ],
+        "warpedChecksum": 247043491,
+        "claheChecksum": 4248932482,
+        "adaptiveChecksum": 2091770383,
+        "quality": {
+          "laplacianVariance": 247.42026939634286,
+          "meanGray": 221.26997470614492,
+          "stdGray": 37.86105338369857,
+          "glareFraction": 0,
+          "width": 611,
+          "height": 792
+        },
+        "ms": 70.6
+      },
+      "perspective": {
+        "ok": true,
+        "expectFound": true,
+        "found": true,
+        "corners": [
+          {
+            "x": 420,
+            "y": 140
+          },
+          {
+            "x": 900,
+            "y": 171
+          },
+          {
+            "x": 1009,
+            "y": 859
+          },
+          {
+            "x": 290,
+            "y": 819
+          }
+        ],
+        "maxCornerErrorPx": 1.41,
+        "trueAspect": null,
+        "measuredAspect": 1.033,
+        "aspectErrorPct": null,
+        "warpedSize": [
+          720,
+          697
+        ],
+        "warpedChecksum": 2387108042,
+        "claheChecksum": 2219955578,
+        "adaptiveChecksum": 141875893,
+        "quality": {
+          "laplacianVariance": 180.15570311581772,
+          "meanGray": 221.65088474414156,
+          "stdGray": 37.45769325637795,
+          "glareFraction": 0,
+          "width": 720,
+          "height": 697
+        },
+        "ms": 93.9
+      },
+      "no-document": {
+        "ok": true,
+        "expectFound": false,
+        "found": false,
+        "corners": null,
+        "maxCornerErrorPx": null,
+        "trueAspect": null,
+        "measuredAspect": null,
+        "aspectErrorPct": null,
+        "warpedSize": null,
+        "warpedChecksum": null,
+        "claheChecksum": null,
+        "adaptiveChecksum": null,
+        "quality": null,
+        "ms": 30.7
+      }
+    },
+    "G5_memory": {
+      "normal": {
+        "type": "result",
+        "requestId": "mxcviph6-10",
+        "ok": true,
+        "result": {
+          "samples": [
+            {
+              "iteration": 0,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 10,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 20,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 30,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 40,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 50,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 60,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 70,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 80,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 90,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 100,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 110,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 120,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 130,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 140,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 150,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 160,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 170,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 180,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 190,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 200,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            }
+          ],
+          "failures": 0,
+          "ms": 11524
+        }
+      },
+      "leakControl": {
+        "type": "result",
+        "requestId": "mxcviydc-11",
+        "ok": true,
+        "result": {
+          "samples": [
+            {
+              "iteration": 0,
+              "heapBytes": 134217728,
+              "probeOffset": 7087808
+            },
+            {
+              "iteration": 10,
+              "heapBytes": 134217728,
+              "probeOffset": 7089856
+            },
+            {
+              "iteration": 20,
+              "heapBytes": 134217728,
+              "probeOffset": 7024832
+            },
+            {
+              "iteration": 30,
+              "heapBytes": 268435456,
+              "probeOffset": 7017856
+            },
+            {
+              "iteration": 40,
+              "heapBytes": 268435456,
+              "probeOffset": 7024448
+            },
+            {
+              "iteration": 50,
+              "heapBytes": 268435456,
+              "probeOffset": 7017856
+            }
+          ],
+          "failures": 0,
+          "ms": 2855
+        }
+      }
+    },
+    "G1_restart_after_terminate": {
+      "ok": true,
+      "ms": 476,
+      "staleReplyDropped": true,
+      "error": null
+    },
+    "G6_indexeddb": {
+      "roundTrip": {
+        "pngIsBlob": true,
+        "pngType": "image/png",
+        "pngBytesEqual": true,
+        "jpgType": "image/jpeg",
+        "jpgBytesEqual": true,
+        "pngSize": 384132,
+        "jpgSize": 36924
+      },
+      "afterDeleteOne": {
+        "scans": 1,
+        "images": 2
+      },
+      "afterDeleteAll": {
+        "scans": 0,
+        "images": 0
+      },
+      "persisted": false,
+      "persistRequest": false,
+      "estimate": {
+        "usage": 0,
+        "quota": 10737418240
+      }
+    },
+    "G7_decode": {
+      "image/png": {
+        "requestedType": "image/png",
+        "encoderProducedRequestedType": true,
+        "blobType": "image/png",
+        "size": 141340,
+        "main": {
+          "ok": true,
+          "width": 320,
+          "height": 240
+        },
+        "worker": {
+          "ok": true,
+          "width": 320,
+          "height": 240
+        }
+      },
+      "image/jpeg": {
+        "requestedType": "image/jpeg",
+        "encoderProducedRequestedType": true,
+        "blobType": "image/jpeg",
+        "size": 65255,
+        "main": {
+          "ok": true,
+          "width": 320,
+          "height": 240
+        },
+        "worker": {
+          "ok": true,
+          "width": 320,
+          "height": 240
+        }
+      },
+      "image/webp": {
+        "requestedType": "image/webp",
+        "encoderProducedRequestedType": true,
+        "blobType": "image/webp",
+        "size": 65914,
+        "main": {
+          "ok": true,
+          "width": 320,
+          "height": 240
+        },
+        "worker": {
+          "ok": true,
+          "width": 320,
+          "height": 240
+        }
+      },
+      "image/avif": {
+        "requestedType": "image/avif",
+        "encoderProducedRequestedType": false,
+        "blobType": "image/png",
+        "size": 141340,
+        "main": {
+          "ok": true,
+          "width": 320,
+          "height": 240
+        },
+        "worker": {
+          "ok": true,
+          "width": 320,
+          "height": 240
+        }
+      },
+      "truncated-png": {
+        "blobType": "image/png",
+        "size": 70670,
+        "main": {
+          "ok": false,
+          "error": "InvalidStateError: The source image could not be decoded."
+        },
+        "worker": {
+          "ok": false,
+          "error": "InvalidStateError: The source image could not be decoded."
+        }
+      },
+      "random-bytes-labelled-jpeg": {
+        "blobType": "image/jpeg",
+        "size": 4096,
+        "main": {
+          "ok": false,
+          "error": "InvalidStateError: The source image could not be decoded."
+        },
+        "worker": {
+          "ok": false,
+          "error": "InvalidStateError: The source image could not be decoded."
+        }
+      },
+      "text-file": {
+        "blobType": "text/plain",
+        "size": 12,
+        "main": {
+          "ok": false,
+          "error": "InvalidStateError: The source image could not be decoded."
+        },
+        "worker": {
+          "ok": false,
+          "error": "InvalidStateError: The source image could not be decoded."
+        }
+      },
+      "image/heic": {
+        "notTested": "No synthetic HEIC sample can be produced with the approved tooling (browsers cannot encode HEIC via canvas)."
+      }
+    }
+  },
+  "errors": [],
+  "finishedAt": "2026-12-07T06:13:02.812Z",
+  "done": true
+}

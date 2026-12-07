@@ -33,7 +33,7 @@ All sources accessed **2026-12-07**. The full URLs are in [README.md](README.md)
 | #20064: the reporter found the UMD wrapper's worker branch assigned `root.cv = factory` instead of `factory()`. The issue is closed (milestone 3.4.16), and the maintainer pointed to PR #15371 and `make_umd.py` | Confirmed (issue text) | Issue #20064 |
 | #25790 (open since 2024-06-20): a `--threads` build fails in a worker (`importScripts()`, then `await cv` gives a MIME type error). It works with threads disabled and works on a normal page | Confirmed (issue text) | Issue #25790 |
 | #27805 (closed as a duplicate): the 4.12.0 `opencv.js` can't be used from a `{type: "module"}` worker. `importScripts` isn't allowed there, and `import` fails on CORS and because `this` is undefined | Confirmed (issue text) | Issue #27805 |
-| A **non-threaded** build loaded with `importScripts` in a **classic** dedicated worker works on current browsers | **Unverified**. This is the main **Phase 3 compatibility gate** | n/a |
+| A **non-threaded** build loaded with `importScripts` in a **classic** dedicated worker works on current browsers | **Tested 2026-12-07: works on Chrome 158 and Edge 158 (Windows)** for 4.13.0 and 5.1.0. Safari, Firefox and mobile not run | [phase-3-compatibility-results.md](phase-3-compatibility-results.md) |
 
 **Selected approach (still to be confirmed by the spike):**
 
