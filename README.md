@@ -31,6 +31,8 @@ Only synthetic or non-sensitive sample documents are used in tests, demos, and p
 | [docs/architecture.md](docs/architecture.md) | Components, worker protocol, pipeline, storage, deployment |
 | [docs/development-roadmap.md](docs/development-roadmap.md) | Phases, compatibility gates, open decisions |
 | [docs/agent-team.md](docs/agent-team.md) | Atlas, Iris, Forge, Ledger, Sable, Sentinel roles and handoffs |
+| [docs/agent-workflow.md](docs/agent-workflow.md) | Delegation, handoff, file-ownership and approval protocol |
+| [docs/agent-setup.md](docs/agent-setup.md) | Claude Code subagent configuration (`.claude/agents/`), validation procedure and results |
 | [research/](research/README.md) | Sourced technical notes (OpenCV.js, workers/WASM, IndexedDB, capture, Netlify) |
 
 ## Planned stack

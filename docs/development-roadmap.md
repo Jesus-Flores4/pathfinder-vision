@@ -8,7 +8,8 @@ Every phase ends with an approval gate from the project owner. Nothing is commit
 | 1 | Repository setup | Atlas | ✅ Repository cloned locally |
 | 2 | Research and architecture | Atlas | Sourced research, requirements, architecture, roadmap, and agent-team docs approved |
 | 3 | Technical spikes (compatibility gates) | Forge | All gates below pass, or the architecture is revised. **Status (2026-12-07):** G1–G6 pass on Chrome/Edge desktop; G7 and G9 partial; G8 and mobile/Safari/Firefox not run. See [results](../research/phase-3-compatibility-results.md) |
-| 4 | Scaffold and worker foundation | Forge | Build tooling, worker plus OpenCV init, message protocol, error catalog |
+| 4A | Agent setup (prerequisite to 4B) | Atlas | Six Claude Code project subagents defined, discovered and invoked read-only, with results recorded. Delegation, handoff and approval protocol documented. See [agent-setup.md](agent-setup.md). No production code |
+| 4B | Scaffold and worker foundation (the original Phase 4) | Forge | Build tooling, worker plus OpenCV init, message protocol, error catalog. Must meet P4-1 to P4-11 below |
 | 5 | Detection, correction, manual corners | Iris + Sable | Auto detect, corner editor, aspect-aware warp on the synthetic set |
 | 6 | Quality and enhancement | Iris | Explainable quality report, enhancement options, thresholds calibrated |
 | 7 | Storage and history | Ledger + Sable | Save, history, delete one/all, storage explainer, quota handling |
@@ -34,7 +35,7 @@ Spike results go into the matching `research/*.md` file with dates.
 
 ## Phase 4 requirements carried from the Phase 3 review (PR #1)
 
-The Phase 3 harness is reference code only. Phase 4 builds a fresh worker foundation and must meet these requirements, which came out of the PR #1 code review. IDs match the review findings.
+The Phase 3 harness is reference code only. Phase 4B (the original Phase 4) builds a fresh worker foundation and must meet these requirements, which came out of the PR #1 code review. IDs match the review findings. The P4 IDs are unchanged by the split into 4A and 4B. Owners: Forge for P4-1 to P4-10, Ledger for P4-11, and Sentinel reviews all of them.
 
 | ID | Requirement | Why |
 |---|---|---|
