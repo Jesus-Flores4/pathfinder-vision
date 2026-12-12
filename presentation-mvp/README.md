@@ -19,6 +19,20 @@ To run the production build:
 npm run build && npm run preview   # http://localhost:4180
 ```
 
+### Deploy to Netlify
+
+`netlify.toml` in this folder holds the build settings. When you create the site:
+
+| Netlify setting | Value |
+|---|---|
+| Branch to deploy | the branch that contains `presentation-mvp/` (not `main`, which doesn't have it yet) |
+| Base directory | `presentation-mvp` (required, so Netlify finds this folder's `netlify.toml` and `package.json`) |
+| Build command | `npm run setup-opencv && npm run build` (from `netlify.toml`) |
+| Publish directory | `dist`, relative to the base directory, so `presentation-mvp/dist` (from `netlify.toml`) |
+| Node.js | 22 (`NODE_VERSION` in `netlify.toml`) |
+
+During the build, OpenCV.js is downloaded from `docs.opencv.org` and checked against its SHA-256. If the download or the check fails, the build fails, and Netlify keeps the previous deploy live. At runtime the site loads OpenCV.js from its own origin and makes no external requests. No custom headers are needed: COOP/COEP and SPA redirects are deliberately left out.
+
 OpenCV.js (about 11 MB) is not committed. `npm run setup-opencv` checks it against the hash in `opencv-asset.json`, and `dev` and `build` refuse to start if it is missing or the hash doesn't match.
 
 ## How it works

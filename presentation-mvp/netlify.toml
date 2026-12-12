@@ -1,0 +1,22 @@
+# Netlify configuration for the Pathfinder Vision presentation MVP.
+#
+# In the Netlify UI, set "Base directory" to: presentation-mvp
+# Netlify then finds this file in the base directory, installs dependencies there (package.json and
+# package-lock.json), runs the build command there, and resolves "publish" relative to it, so the
+# site is served from presentation-mvp/dist.
+# (Source: https://docs.netlify.com/configure-builds/overview/, accessed 2026-12-11.)
+
+[build]
+  # setup-opencv downloads OpenCV.js 4.13.0 from docs.opencv.org and refuses it unless its SHA-256
+  # matches opencv-asset.json. If the download or the check fails, the build fails and the current
+  # live deploy stays in place.
+  command = "npm run setup-opencv && npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 needs Node 22.12 or later. The unit tests (npm test) need 22.18 or later.
+  NODE_VERSION = "22"
+
+# No custom headers or redirects on purpose:
+# - no COOP/COEP: the single-threaded OpenCV.js build doesn't need cross-origin isolation (docs/architecture.md);
+# - no SPA fallback: the app has one page and no client-side routes.
