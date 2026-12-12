@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# OpenCV.js is not committed. `npm run setup-opencv` copies or downloads it and verifies its SHA-256.
+public/vendor/opencv/**/opencv.js
+public/vendor/opencv/**/*.partial

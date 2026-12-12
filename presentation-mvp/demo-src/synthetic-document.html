@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Synthetic demo scene for Pathfinder Vision. Every name, number and field is invented; this is not a real
+     form or record. Rendered to public/demo/*.jpg by demo-src/render-demos.mjs. ?v=a (clean) or ?v=b (challenging). -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  html, body { margin: 0; width: 1600px; height: 1200px; overflow: hidden; font-family: Georgia, 'Times New Roman', serif; }
+  .scene { position: absolute; inset: 0; perspective: 1500px; display: grid; place-items: center; }
+  .a .scene { background: radial-gradient(circle at 40% 35%, #3b4a5e, #1a222d 75%); }
+  .b .scene { background:
+      repeating-linear-gradient(92deg, rgba(0,0,0,.05) 0 3px, transparent 3px 22px),
+      linear-gradient(115deg, #8d6a4a, #6e4f35 40%, #85613f 70%, #5f442d); }
+  .doc { width: 680px; height: 880px; background: #fbfaf6; color: #1d2430; padding: 46px 52px; box-sizing: border-box;
+    position: relative; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+  .a .doc { transform: rotateX(16deg) rotateZ(-7deg) translateY(10px); }
+  .b .doc { transform: rotateX(30deg) rotateY(-22deg) rotateZ(14deg) translate(40px, 30px); }
+  .b .doc::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(120deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.22) 75%, rgba(0,0,0,.32)),
+      radial-gradient(circle at 22% 18%, rgba(255,255,255,.55), transparent 22%); }
+  .stamp { position: absolute; top: 40px; right: 46px; border: 3px solid #b23a3a; color: #b23a3a; font: 700 15px/1.1 Arial, sans-serif;
+    padding: 6px 10px; transform: rotate(6deg); letter-spacing: .06em; text-align: center; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  .sub { font: 14px Arial, sans-serif; color: #5b6575; margin-bottom: 26px; }
+  .row { display: flex; gap: 18px; margin-bottom: 16px; }
+  .field { flex: 1; font: 12px Arial, sans-serif; color: #5b6575; text-transform: uppercase; letter-spacing: .05em; }
+  .field div { font: 20px Georgia, serif; color: #1d2430; text-transform: none; letter-spacing: 0; border-bottom: 1.5px solid #9aa3b0; padding: 4px 0 6px; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 22px 0; font: 15px Arial, sans-serif; }
+  th, td { border: 1px solid #b8bfca; padding: 8px 10px; text-align: left; }
+  th { background: #eef1f5; }
+  p { font-size: 16px; line-height: 1.55; margin: 0 0 12px; }
+  .sig { margin-top: 30px; display: flex; justify-content: space-between; font: 13px Arial, sans-serif; color: #5b6575; }
+  .sig span { border-top: 1.5px solid #9aa3b0; padding-top: 6px; width: 45%; }
+  .foot { position: absolute; bottom: 28px; left: 52px; right: 52px; font: 11px Arial, sans-serif; color: #7b8494; display: flex; justify-content: space-between; }
+  /* Background clutter for the challenging scene */
+  .clutter { position: absolute; border-radius: 6px; }
+  .pen { width: 360px; height: 18px; background: linear-gradient(#20334d, #0f1b2b); left: 90px; top: 1040px; transform: rotate(-24deg); border-radius: 9px; }
+  .mug { width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle, #3e2a1c 45%, #e9e4dc 47%, #d6d0c6 70%, rgba(0,0,0,.2) 72%, transparent 74%); right: 70px; top: 70px; }
+  .note { width: 220px; height: 200px; background: #f4e38a; right: 110px; bottom: 90px; transform: rotate(9deg); box-shadow: 0 8px 18px rgba(0,0,0,.3); }
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="clutter pen" data-b></div><div class="clutter mug" data-b></div><div class="clutter note" data-b></div>
+  <div class="doc">
+    <div class="stamp">SAMPLE<br />NOT A REAL<br />DOCUMENT</div>
+    <h1>Example Residence Form</h1>
+    <div class="sub">Synthetic demonstration document · Form EX-100 (fictional)</div>
+    <div class="row"><div class="field">Family name<div>Example</div></div><div class="field">Given name<div>Alex Sample</div></div></div>
+    <div class="row"><div class="field">Date of birth<div>01 Jan 1990</div></div><div class="field">Reference no.<div>EX-0000-0001</div></div></div>
+    <div class="row"><div class="field">Address<div>123 Placeholder Street, Demo City</div></div></div>
+    <table>
+      <tr><th>Item</th><th>Details</th><th>Date</th></tr>
+      <tr><td>Section A</td><td>Fictional entry for testing</td><td>2026-01-15</td></tr>
+      <tr><td>Section B</td><td>Synthetic sample content</td><td>2026-02-03</td></tr>
+      <tr><td>Section C</td><td>No real personal data</td><td>2026-03-21</td></tr>
+    </table>
+    <p>This page was generated to demonstrate document detection and perspective correction. All names, numbers and dates are invented.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    <div class="sig"><span>Signature (sample)</span><span>Date</span></div>
+    <div class="foot"><span>Pathfinder Vision · synthetic test asset</span><span>Page 1 of 1</span></div>
+  </div>
+</div>
+<script>
+  const v = new URLSearchParams(location.search).get('v') === 'b' ? 'b' : 'a';
+  document.body.className = v;
+  if (v === 'a') document.querySelectorAll('[data-b]').forEach((e) => e.remove());
+</script>
+</body>
+</html>

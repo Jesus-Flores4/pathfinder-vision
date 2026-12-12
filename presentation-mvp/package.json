@@ -1,0 +1,24 @@
+{
+  "name": "pathfinder-vision-presentation-mvp",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Pathfinder Vision presentation MVP: browser-only document scanner (OpenCV.js 4.13.0 in a classic Web Worker).",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "setup-opencv": "node scripts/setup-opencv.mjs",
+    "predev": "node scripts/setup-opencv.mjs --verify-only",
+    "dev": "vite --port 5180 --strictPort",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
+    "prebuild": "node scripts/setup-opencv.mjs --verify-only",
+    "build": "vite build",
+    "preview": "vite preview --port 4180 --strictPort",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}

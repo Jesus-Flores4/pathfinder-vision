@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pathfinder Vision: a browser-based document scanner. Images are processed on your device." />
+  <title>Pathfinder Vision · Intelligent Document Scanner</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1426'/%3E%3Cpath d='M9 8h10l5 5v11H9z' fill='none' stroke='%2314b8a6' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" /><path d="M9 8h10l5 5v11H9z" /><path d="M12 17h9M12 20.5h6" /></svg>
+      <div>
+        <h1>Pathfinder Vision</h1>
+        <p class="subtitle">Intelligent Document Scanner</p>
+      </div>
+    </div>
+    <div class="engine" id="engine" data-state="loading" title="OpenCV.js runs in a background Web Worker">
+      <span class="dot"></span><span id="engine-text">Starting OpenCV…</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p>Upload a photo of a document. Pathfinder Vision finds the page, straightens its perspective and improves readability, entirely in your browser.</p>
+    </section>
+
+    <section class="card upload" id="upload">
+      <label class="dropzone" id="dropzone" for="file">
+        <input id="file" type="file" accept="image/jpeg,image/png" />
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></svg>
+        <span class="dz-title">Drop a document photo here, or <u>choose a file</u></span>
+        <span class="dz-hint">JPEG or PNG · up to 30 MB · stays on this device</span>
+      </label>
+      <div class="demos">
+        <span>Or try a synthetic sample:</span>
+        <button type="button" class="chip" data-demo="demo/demo-a-clean.jpg">Sample A · clean</button>
+        <button type="button" class="chip" data-demo="demo/demo-b-challenging.jpg">Sample B · challenging</button>
+      </div>
+    </section>
+
+    <div class="status" id="status" role="status" aria-live="polite" data-tone="info">
+      <span class="spinner" aria-hidden="true"></span><span id="status-text">Choose a document photo to begin.</span>
+    </div>
+
+    <section class="workspace" id="workspace" hidden>
+      <div class="toolbar card">
+        <div class="group">
+          <button type="button" id="btn-detect" class="btn">Detect document</button>
+          <button type="button" id="btn-manual" class="btn ghost">Adjust corners manually</button>
+          <button type="button" id="btn-scan" class="btn primary">Scan document</button>
+        </div>
+        <div class="group">
+          <div class="segmented" role="radiogroup" aria-label="Enhancement">
+            <button type="button" role="radio" data-enh="color" aria-checked="false">Color</button>
+            <button type="button" role="radio" data-enh="gray" aria-checked="true">Grayscale</button>
+            <button type="button" role="radio" data-enh="contrast" aria-checked="false">High contrast</button>
+          </div>
+        </div>
+        <div class="group">
+          <button type="button" id="btn-download" class="btn accent">Download PNG</button>
+          <button type="button" id="btn-reset" class="btn ghost">Reset</button>
+        </div>
+      </div>
+
+      <div class="panels">
+        <figure class="card panel">
+          <figcaption><span>Original photo</span><span class="meta" id="meta-original"></span></figcaption>
+          <div class="viewport">
+            <div class="stage" id="stage">
+              <canvas id="original"></canvas>
+              <svg id="overlay" class="overlay" preserveAspectRatio="none" aria-label="Document corners"></svg>
+            </div>
+          </div>
+          <p class="hint" id="hint-original"></p>
+        </figure>
+        <figure class="card panel">
+          <figcaption><span>Scanned result</span><span class="meta" id="meta-result"></span></figcaption>
+          <div class="viewport">
+            <canvas id="result" hidden></canvas>
+            <div class="placeholder" id="result-placeholder">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z M14 3v5h5" /></svg>
+              <span>The straightened document will appear here.</span>
+            </div>
+          </div>
+          <p class="hint" id="hint-result"></p>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Private by design:</strong> images are processed locally with OpenCV.js in a Web Worker and are never uploaded.</p>
+    <p>Pathfinder Vision improves how a photo looks. It does not verify, authenticate or approve documents.</p>
+  </footer>
+</body>
+</html>
