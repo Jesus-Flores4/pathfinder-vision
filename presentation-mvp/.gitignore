@@ -3,3 +3,5 @@ dist/
 # OpenCV.js is not committed. `npm run setup-opencv` copies or downloads it and verifies its SHA-256.
 public/vendor/opencv/**/opencv.js
 public/vendor/opencv/**/*.partial
+# OCR engine and language data are copied from node_modules by `npm run setup-ocr` (runs before dev and build).
+public/vendor/tesseract/

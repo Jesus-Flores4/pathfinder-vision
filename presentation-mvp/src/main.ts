@@ -4,6 +4,7 @@ import './styles.css';
 import type { DetectResult, Enhancement, InitResult, Quad, Req, Res, ScanResult } from './protocol';
 import { defaultQuad, isConvex, orderCorners } from './geometry';
 import { CornerEditor } from './corner-editor';
+import { initIntake } from './intake';
 
 const OPENCV_URL = new URL(`${import.meta.env.BASE_URL}vendor/opencv/4.13.0/opencv.js`, location.href).href;
 const MAX_FILE_BYTES = 30 * 1024 * 1024;
@@ -135,6 +136,7 @@ function render() {
   enhButtons.forEach((e) => { e.setAttribute('aria-checked', String(e.dataset.enh === state.enhancement)); e.disabled = b; });
   editor.setEnabled(!b);
   resultCanvas.hidden = !state.hasResult; resultPlaceholder.hidden = state.hasResult;
+  intake?.scannerChanged();
 }
 
 // ---------- engine ----------
@@ -319,6 +321,7 @@ function reset() {
   originalCanvas.width = 1; originalCanvas.height = 1;
   metaOriginal.textContent = ''; hintOriginal.textContent = '';
   fileInput.value = '';
+  intake?.scannerReset();
   setStatus(state.engine === 'ready' ? 'Ready. Choose a document photo, or try a synthetic sample.' : 'Choose a document photo to begin.', state.engine === 'error' ? 'error' : 'info');
   render();
 }
@@ -353,5 +356,16 @@ enhButtons.forEach((b) => b.addEventListener('click', async () => {
 }));
 
 client.onFatal = () => { startEngine(); };
+
+// Immigration intake workflow, tabs and OCR (intake.ts). It reads the scan through this small interface only.
+const intake: ReturnType<typeof initIntake> | null = initIntake({
+  loadBlob,
+  resultCanvas,
+  hasFreshResult: () => state.hasResult && !state.resultStale,
+  hasImage: () => !!state.image,
+  isBusy: busy,
+  imageId: () => state.imageId,
+  imageName: () => state.image?.name ?? null,
+});
 render();
 startEngine();

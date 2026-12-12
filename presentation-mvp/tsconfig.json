@@ -3,12 +3,27 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "types": ["vite/client"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "vite/client"
+    ],
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
     "isolatedModules": true
   },
-  "include": ["src/main.ts", "src/protocol.ts", "src/geometry.ts", "src/corner-editor.ts"]
+  "include": [
+    "src/main.ts",
+    "src/protocol.ts",
+    "src/geometry.ts",
+    "src/corner-editor.ts",
+    "src/intake.ts",
+    "src/forms.ts",
+    "src/extract.ts",
+    "src/ocr.ts"
+  ]
 }

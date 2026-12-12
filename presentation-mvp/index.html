@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Pathfinder Vision: a browser-based document scanner. Images are processed on your device." />
+  <meta name="description" content="Pathfinder Vision: a browser-based document scanner with on-device OCR and an immigration document preparation prototype. Images are processed on your device." />
   <title>Pathfinder Vision · Intelligent Document Scanner</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1426'/%3E%3Cpath d='M9 8h10l5 5v11H9z' fill='none' stroke='%2314b8a6' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <script type="module" src="/src/main.ts"></script>
@@ -22,7 +22,40 @@
     </div>
   </header>
 
+  <nav class="tabs" aria-label="Sections">
+    <div role="tablist" id="tablist" aria-label="Pathfinder Vision sections">
+      <button type="button" role="tab" id="tab-home" aria-controls="view-home" aria-selected="true">Home</button>
+      <button type="button" role="tab" id="tab-scanner" aria-controls="view-scanner" aria-selected="false" tabindex="-1">Document Scanner</button>
+      <button type="button" role="tab" id="tab-apps" aria-controls="view-apps" aria-selected="false" tabindex="-1">Immigration Applications</button>
+      <button type="button" role="tab" id="tab-tests" aria-controls="view-tests" aria-selected="false" tabindex="-1">Test Documents</button>
+    </div>
+  </nav>
+
   <main>
+  <section id="view-home" class="view" role="tabpanel" aria-labelledby="tab-home">
+    <div class="hero card">
+      <p class="eyebrow">On-device document intake prototype</p>
+      <h2>Scan supporting documents, read their text, and organize the details for an immigration form.</h2>
+      <p>Pathfinder Vision finds a document in a photo, straightens it, improves readability and reads its text with OCR. You check and confirm every extracted value before it goes into an application information draft.</p>
+      <div class="row-actions">
+        <button type="button" class="btn primary" data-goto="scanner" id="cta-scan">Start scanning</button>
+        <button type="button" class="btn accent" data-goto="apps" id="cta-apps">Prepare immigration application</button>
+      </div>
+    </div>
+    <div class="features">
+      <div class="card feature"><h3>1 · Scan</h3><p>OpenCV.js detects the page edges and corrects perspective in a background worker. Corners can be adjusted by hand.</p></div>
+      <div class="card feature"><h3>2 · Read</h3><p>Tesseract OCR recognizes English or English and Spanish text in the scanned image, on this device.</p></div>
+      <div class="card feature"><h3>3 · Verify</h3><p>Candidate fields such as names and dates are shown for review. Nothing is used until you confirm it, and differences between documents are flagged.</p></div>
+      <div class="card feature"><h3>4 · Draft</h3><p>Confirmed details are listed against the items on Form I-130 or I-485 in a printable draft. You complete the official form yourself.</p></div>
+    </div>
+    <div class="card notice-card">
+      <p><strong>Privacy:</strong> photos, recognized text and the details you enter stay in this browser tab. Nothing is uploaded or saved; reloading or closing the tab clears it. The OCR engine and language data are downloaded from this website the first time you extract text.</p>
+      <p><strong>Prototype:</strong> not legal advice and not a USCIS service. It does not file or submit anything, decide eligibility, or verify that a document is genuine.</p>
+    </div>
+  </section>
+
+  <section id="view-scanner" class="view" role="tabpanel" aria-labelledby="tab-scanner" hidden>
+    <div class="card intake-target" id="intake-target" hidden></div>
     <section class="intro">
       <p>Upload a photo of a document. Pathfinder Vision finds the page, straightens its perspective and improves readability, entirely in your browser.</p>
     </section>
@@ -88,12 +121,60 @@
           <p class="hint" id="hint-result"></p>
         </figure>
       </div>
+
+      <section class="card ocr" id="ocr-card" aria-labelledby="ocr-title">
+        <div class="ocr-head">
+          <h3 id="ocr-title">Text extraction (OCR)</h3>
+          <div class="group">
+            <label class="field inline"><span>Language</span>
+              <select id="ocr-lang">
+                <option value="eng">English</option>
+                <option value="eng+spa">English + Spanish</option>
+              </select>
+            </label>
+            <button type="button" id="btn-ocr" class="btn primary" disabled>Extract text</button>
+          </div>
+        </div>
+        <div class="status ocr-status" id="ocr-status" role="status" aria-live="polite" data-tone="info">
+          <span class="spinner" aria-hidden="true"></span><span id="ocr-status-text"></span>
+        </div>
+        <div id="ocr-output" hidden>
+          <div class="ocr-grid">
+            <div>
+              <h4>Recognized text</h4>
+              <textarea id="ocr-text" readonly rows="12" aria-label="Recognized text"></textarea>
+            </div>
+            <div>
+              <h4>Candidate fields</h4>
+              <dl id="ocr-fields" class="ocr-fields"></dl>
+              <p class="hint">Read by OCR and not yet checked. You confirm or correct each value in the application review.</p>
+            </div>
+          </div>
+          <div id="ocr-attach" class="ocr-attach"></div>
+        </div>
+      </section>
     </section>
+  </section>
+
+  <section id="view-apps" class="view" role="tabpanel" aria-labelledby="tab-apps" hidden>
+    <p class="disclaimer"><strong>Prototype for document preparation.</strong> Not legal advice and not an official USCIS filing service. It does not submit anything to USCIS or decide eligibility.</p>
+    <ol class="steps" id="steps" aria-label="Progress"></ol>
+    <div class="app-select" id="app-select"></div>
+    <div id="app-detail" hidden></div>
+  </section>
+
+  <section id="view-tests" class="view" role="tabpanel" aria-labelledby="tab-tests" hidden>
+    <div class="section-head">
+      <h2>Synthetic test documents</h2>
+      <p>Fictional sample records for trying the scanner, OCR and cross-document checks. They are not real people or real documents.</p>
+    </div>
+    <div id="tests-body"></div>
+  </section>
   </main>
 
   <footer>
-    <p><strong>Private by design:</strong> images are processed locally with OpenCV.js in a Web Worker and are never uploaded.</p>
-    <p>Pathfinder Vision improves how a photo looks. It does not verify, authenticate or approve documents.</p>
+    <p><strong>Private by design:</strong> images are processed locally (OpenCV.js and Tesseract OCR in Web Workers) and are never uploaded. Data is kept in this tab's memory only.</p>
+    <p>Pathfinder Vision improves how a photo looks and reads its text. It does not verify, authenticate or approve documents, give legal advice, or submit anything to USCIS. The blank USCIS forms offered here are unmodified copies of the official PDFs.</p>
   </footer>
 </body>
 </html>

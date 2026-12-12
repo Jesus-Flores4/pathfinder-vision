@@ -2,23 +2,29 @@
   "name": "pathfinder-vision-presentation-mvp",
   "private": true,
   "version": "0.1.0",
-  "description": "Pathfinder Vision presentation MVP: browser-only document scanner (OpenCV.js 4.13.0 in a classic Web Worker).",
+  "description": "Pathfinder Vision: browser-only document scanner (OpenCV.js 4.13.0 in a classic Web Worker) with local OCR (tesseract.js) and an immigration document intake prototype.",
   "type": "module",
   "engines": {
     "node": ">=22.18.0"
   },
   "scripts": {
     "setup-opencv": "node scripts/setup-opencv.mjs",
-    "predev": "node scripts/setup-opencv.mjs --verify-only",
+    "setup-ocr": "node scripts/setup-ocr.mjs",
+    "predev": "node scripts/setup-opencv.mjs --verify-only && node scripts/setup-ocr.mjs",
     "dev": "vite --port 5180 --strictPort",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
-    "prebuild": "node scripts/setup-opencv.mjs --verify-only",
+    "prebuild": "node scripts/setup-opencv.mjs --verify-only && node scripts/setup-ocr.mjs",
     "build": "vite build",
     "preview": "vite preview --port 4180 --strictPort",
     "test": "node --test tests/"
   },
   "devDependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/spa": "1.0.0",
     "typescript": "7.0.2",
     "vite": "8.4.1"
+  },
+  "dependencies": {
+    "tesseract.js": "7.0.0"
   }
 }
